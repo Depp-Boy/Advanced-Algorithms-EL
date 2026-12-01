@@ -1,0 +1,5 @@
+location_id,name,latitude,longitude,district,agro_climatic_zone,notes
+LOC_01,Sample Site A (Kodagu Region),12.4200,75.7400,Kodagu,9,"Hilly Zone (Zone 9). High-rainfall Western Ghats landscape dominated by coffee with arecanut and cardamom. Coordinates mark the Madikeri-Somwarpet coffee belt. Provisional sample site, not a field-validated apiary."
+LOC_02,Sample Site B (Chikkamagaluru Region),13.3200,75.7700,Chikkamagaluru,9,"Hilly Zone (Zone 9). Coffee-dominated malnad belt with arecanut, cardamom and native shade trees. Provisional sample site, not a field-validated apiary."
+LOC_03,Sample Site C (Shivamogga Region),13.9300,75.5700,Shivamogga,7,"Southern Transition Zone (Zone 7). Arecanut and coconut gardens mixed with paddy and horticulture on the malnad edge. Provisional sample site, not a field-validated apiary."
+LOC_04,Sample Site D (Mysuru Region),12.3000,76.6400,Mysuru,6,"Southern Dry Zone (Zone 6). Drier plateau with coconut, mango, jamun, tamarind and field crops such as sunflower and coriander. Provisional sample site, not a field-validated apiary."
