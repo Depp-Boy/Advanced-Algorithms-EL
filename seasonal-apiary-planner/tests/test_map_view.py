@@ -248,6 +248,80 @@ def test_repo_data_files():
         assert "Optimized route" in html
 
 
+def test_interactive_click_extraction_and_overlays():
+    """Verify marker click extraction, foraging radius circle, and initial_location leg."""
+    locs = pd.DataFrame({
+        "location_id": ["LOC_01", "LOC_02"],
+        "name": ["Site A", "Site B"],
+        "latitude": [12.42, 13.32],
+        "longitude": [75.74, 75.77],
+        "suitability_score": [0.81, 0.80],
+    })
+    # Tooltip click on marker
+    assert mv.extract_clicked_location(
+        {"last_object_clicked_tooltip": "Site B (LOC_02) — suitability 0.80 [High]"},
+        locs,
+    ) == "LOC_02"
+    # Clicking a route polyline tooltip must not misidentify from the route text
+    assert mv.extract_clicked_location(
+        {"last_object_clicked_tooltip": "Optimized route — move 1: LOC_02 → LOC_01 (Jan → Feb)"},
+        locs,
+    ) is None
+    # Coordinate fallback click near LOC_01
+    assert mv.extract_clicked_location(
+        {"last_object_clicked": {"lat": 12.421, "lng": 75.741}},
+        locs,
+    ) == "LOC_01"
+    # Selected marker, foraging radius overlay, and initial_location move leg render cleanly
+    html = mv.build_map(
+        locs,
+        schedule=["LOC_01", "LOC_01"],
+        selected_location="LOC_01",
+        foraging_radius_km=3.0,
+        initial_location="LOC_02",
+    ).get_root().render()
+    assert "Foraging radius (3.0 km, illustrative)" in html
+    assert "initial move: LOC_02" in html
+
+
+def test_farmer_pins_and_custom_spots_rendering():
+    """Verify Green/Blue/Red farmer pins, Apiary Farm vs Relocatable Spot, and 15 km local radius."""
+    locs = pd.read_csv(PROJECT_ROOT / "data" / "chikmagaluru_local_locations.csv")
+    custom_spots = [
+        {
+            "spot_id": "USR_01",
+            "name": "Farmer 2 Blue Apiary",
+            "site_type": "Apiary Farm",
+            "farmer_color": "blue",
+            "latitude": 13.30,
+            "longitude": 75.79,
+            "distance_from_home_km": 3.1,
+        },
+        {
+            "spot_id": "USR_02",
+            "name": "Farmer 3 Red Spot",
+            "site_type": "Relocatable Spot",
+            "farmer_color": "red",
+            "latitude": 13.36,
+            "longitude": 75.82,
+            "distance_from_home_km": 7.0,
+        },
+    ]
+    html = mv.build_map(
+        locs,
+        color_by="farmer",
+        custom_spots=custom_spots,
+        draft_spot=(13.33, 75.78),
+        local_radius_km=15.0,
+        home_location="CKM_A",
+    ).get_root().render()
+    assert "Farmer Pins &amp; Site Types" in html or "Farmer Pins & Site Types" in html
+    assert "Farmer 2 Blue Apiary" in html
+    assert "Farmer 3 Red Spot" in html
+    assert "Local radius (15 km from Home)" in html
+    assert "Draft new spot" in html
+
+
 # Expose the plain test functions to unittest / pytest
 class TestMapView(unittest.TestCase):
     pass

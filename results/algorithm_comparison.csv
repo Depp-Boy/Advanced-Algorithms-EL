@@ -1,3 +1,0 @@
-algorithm,total_reward,total_transition_cost,total_objective_score,total_travel_distance_km,num_migrations,execution_time_sec,execution_time_ms,feasible,feasibility_status
-Greedy Baseline,9.464,0.425116,9.038884,242.0,2,0.007724,7.7242,True,Feasible
-Dynamic Programming (DP),9.906,0.55814,9.34786,385.0,2,0.007737,7.7374,True,Feasible
